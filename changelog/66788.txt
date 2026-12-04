@@ -1,0 +1,3 @@
+```release-note:feature
+database: Add `helper/database/poolrotation` for coordinating Vault database credential rotations with application `database/sql` pools, including generation-swapped pools, graceful drain and reclamation retries, failure alerts, and authentication-error recovery.
+```

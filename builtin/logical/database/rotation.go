@@ -275,7 +275,10 @@ func (b *databaseBackend) rotateCredential(ctx context.Context, s logical.Storag
 	defer func(s *staticAccount, credType *v5.CredentialType) {
 		if rotated {
 			b.Logger().Info("successfully rotated static role", "name", roleName, "ttl", s.CredentialTTL().Seconds())
-			b.dbEvent(ctx, "rotate", "", roleName, true)
+			b.dbEvent(ctx, "rotate", "", roleName, true,
+				"username", s.Username,
+				"rotation_at", s.LastVaultRotation.Format(time.RFC3339Nano),
+				"credential_generation", strconv.FormatInt(s.LastVaultRotation.UnixNano(), 10))
 			recordDatabaseObservation(ctx, b, nil, role.DBName, ObservationTypeDatabaseRotateStaticRoleSuccess,
 				AdditionalDatabaseMetadata{key: "role_name", value: roleName},
 				AdditionalDatabaseMetadata{key: "credential_type", value: credType.String()},
