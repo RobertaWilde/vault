@@ -1,0 +1,17 @@
+{
+  "root": "/home/dev/feedback/uid68099",
+  "B": "/home/dev/feedback/uid68099",
+  "sha": "304bf95c4731b104f7fb0786a93ba80af23f64ff",
+  "wslDistro": "Ubuntu-26.04",
+  "source": {
+    "owner": "hashicorp",
+    "repo": "vault",
+    "sha": "304bf95c4731b104f7fb0786a93ba80af23f64ff"
+  },
+  "fork": {
+    "owner": "RobertaWilde",
+    "repo": "vault",
+    "cloneUrl": "https://github.com/RobertaWilde/vault.git"
+  },
+  "at": "2026-12-04T18:38:44.476Z"
+}

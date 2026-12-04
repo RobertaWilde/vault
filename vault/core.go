@@ -68,6 +68,7 @@ import (
 	"github.com/hashicorp/vault/vault/billing"
 	"github.com/hashicorp/vault/vault/cert_count"
 	"github.com/hashicorp/vault/vault/cluster"
+	masterkeyescrow "github.com/hashicorp/vault/vault/escrow"
 	"github.com/hashicorp/vault/vault/eventbus"
 	"github.com/hashicorp/vault/vault/observations"
 	"github.com/hashicorp/vault/vault/plugincatalog"
@@ -352,6 +353,11 @@ type Core struct {
 
 	// barrier is the security barrier wrapping the physical backend
 	barrier SecurityBarrier
+
+	// masterKeyEscrow manages the optional threshold custody of the barrier
+	// root key. Its state is stored outside the barrier so it remains usable
+	// while Vault is sealed.
+	masterKeyEscrow *masterkeyescrow.Escrow
 
 	// router is responsible for managing the mount points for logical backends.
 	router *Router
@@ -1188,6 +1194,7 @@ func CreateCore(conf *CoreConfig) (*Core, error) {
 		authLock:             authLock,
 		router:               NewRouter(),
 		sealed:               new(uint32),
+		masterKeyEscrow:      masterkeyescrow.New(conf.Physical),
 		sealMigrationDone:    atomic.Pointer[time.Time]{},
 		standby:              true,
 		standbyStopCh:        new(atomic.Value),
